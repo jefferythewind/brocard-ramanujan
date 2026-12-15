@@ -1,0 +1,24 @@
+Rational constant checks passed.
+ 1  modulus 1000003  survivors 500786
+ 2  modulus 1000033  survivors 249808
+ 3  modulus 1000037  survivors 124762
+ 4  modulus 1000039  survivors 62372
+ 5  modulus 1000081  survivors 31276
+ 6  modulus 1000099  survivors 15725
+ 7  modulus 1000117  survivors 7896
+ 8  modulus 1000121  survivors 3959
+ 9  modulus 1000133  survivors 1978
+10  modulus 1000151  survivors 1011
+11  modulus 1000159  survivors 504
+12  modulus 1000171  survivors 264
+13  modulus 1000183  survivors 129
+14  modulus 1000187  survivors 64
+15  modulus 1000193  survivors 35
+16  modulus 1000199  survivors 17
+17  modulus 1000211  survivors 7
+18  modulus 1000213  survivors 6
+19  modulus 1000231  survivors 5
+20  modulus 1000249  survivors 4
+21  modulus 1000253  survivors 4
+22  modulus 1000273  survivors 3
+Exact solutions through 1000000 [(4, 5), (5, 11), (7, 71)]

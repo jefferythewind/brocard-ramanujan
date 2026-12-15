@@ -1,0 +1,12 @@
+Axiom in proof graph: propext
+Axiom in proof graph: Quot.sound
+Axiom in proof graph: Classical.choice
+Confirmed dependency: OAI.NumberTheory.Beal.Spectral.inequality
+Confirmed dependency: BrocardKernel.finite
+Confirmed dependency: Weighted.cutoff_of_weighted
+Confirmed dependency: Weighted.sharpened_of_global
+Rechecking 120903 declarations in an empty Lean kernel environment.
+Replayed theorem: Audit.brocard
+Replayed theorem: Audit.height
+Replayed theorem: Weighted.refined
+Replayed theorem: Weighted.indices

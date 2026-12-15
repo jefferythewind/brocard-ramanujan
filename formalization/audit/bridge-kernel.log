@@ -1,0 +1,8 @@
+Axiom in proof graph: propext
+Axiom in proof graph: Quot.sound
+Axiom in proof graph: Classical.choice
+Confirmed dependency: OAI.NumberTheory.Beal.Cyclic.Global
+Rechecking 37364 declarations in an empty Lean kernel environment.
+Replayed theorem: Weighted.sharpened_of_global
+Replayed theorem: Weighted.cutoff_of_weighted
+Replayed theorem: Weighted.weighted_of_global

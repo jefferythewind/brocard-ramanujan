@@ -1,0 +1,20 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+25 source modules, including 7 project modules
+[5/25] Targets
+[20/25] Rates
+[21/25] Gap
+[22/25] Places
+[23/25] Summation
+'Weighted.sharpened_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.weighted_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+[24/25] Height
+'Weighted.cutoff_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+[25/25] Factorial
+replaying Factorial
+replaying Gap
+replaying Height
+replaying Places
+replaying Rates
+replaying Summation
+replaying Targets
+PASS: conditional bridge only

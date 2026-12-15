@@ -1,0 +1,96 @@
+Modules: 69
+1 OAI.NumberTheory.Beal.Cyclic.Cover 4.59
+2 OAI.NumberTheory.Beal.PrimitiveSum 4.62
+3 BrocardKernel.Base 0.55
+4 OAI.NumberTheory.Beal.Numerics.Raw 5.15
+5 OAI.NumberTheory.Beal.Jets 5.16
+6 OAI.NumberTheory.Beal.Cyclic.Global 2.41
+7 OAI.NumberTheory.Beal.Cyclic.DegreeSix 1.92
+8 OAI.NumberTheory.Beal.Cyclic.Shape 2.62
+'_private.KernelSound.0.BrocardKernel.checked' does not depend on any axioms
+'BrocardKernel.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+9 KernelSound 8.07
+10 BrocardKernel.Part00 8.65
+11 BrocardKernel.Part01 8.69
+12 BrocardKernel.Part02 8.12
+13 BrocardKernel.Part03 7.59
+14 BrocardKernel.Part04 7.64
+15 BrocardKernel.Part06 7.5
+16 BrocardKernel.Part05 7.69
+17 BrocardKernel.Part07 7.63
+18 BrocardKernel.Part08 7.32
+19 BrocardKernel.Part09 7.48
+20 BrocardKernel.Part10 7.67
+21 BrocardKernel.Part11 8.07
+22 BrocardKernel.Part12 8.66
+23 BrocardKernel.Part13 8.66
+24 BrocardKernel.Part14 8.72
+25 BrocardKernel.Part15 8.27
+26 BrocardKernel.Part16 8.32
+27 BrocardKernel.Part17 8.47
+28 BrocardKernel.Part18 8.44
+29 BrocardKernel.Part19 7.72
+30 BrocardKernel.Part20 7.89
+31 BrocardKernel.Part22 8.02
+32 BrocardKernel.Part21 8.35
+33 BrocardKernel.Part23 8.06
+34 BrocardKernel.Part24 8.9
+35 BrocardKernel.Part26 8.32
+36 BrocardKernel.Part25 8.74
+37 BrocardKernel.Part27 8.59
+38 BrocardKernel.Part30 7.95
+39 BrocardKernel.Part28 8.64
+40 BrocardKernel.Part29 8.98
+41 BrocardKernel.Part31 8.43
+42 BrocardKernel.Part32 8.59
+43 BrocardKernel.Part33 8.62
+44 BrocardKernel.Part34 8.52
+45 BrocardKernel.Part35 7.95
+46 BrocardKernel.Part36 6.72
+47 BrocardKernel.Part37 7.13
+48 BrocardKernel.Part38 7.01
+49 OAI.NumberTheory.Beal.Numerics.Interval 2.13
+50 OAI.NumberTheory.Beal.Cyclic.Local 1.92
+51 BrocardKernel.Part39 7.42
+52 OAI.NumberTheory.Beal.Cyclic.PrimeSum 2.0
+53 OAI.NumberTheory.Beal.Jets.Valuation 2.21
+54 BrocardKernel.Part40 5.07
+'BrocardKernel.complete' does not depend on any axioms
+
+55 BrocardKernel.Certificate 0.32
+56 OAI.NumberTheory.Beal.Numerics.Exp 2.21
+57 OAI.NumberTheory.Beal.Cyclic.Score 2.36
+'_private.KernelSmall.0.BrocardKernel.early' depends on axioms: [propext]
+'BrocardKernel.complete' does not depend on any axioms
+'BrocardKernel.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@finite : ∀ {n m : ℕ}, n < 1000000 → n.factorial + 1 = m ^ 2 → n = 4 ∨ n = 5 ∨ n = 7
+
+58 KernelSmall 2.65
+59 OAI.NumberTheory.Beal.Jets.Algebra 3.43
+60 OAI.NumberTheory.Beal.Numerics 2.3
+61 OAI.NumberTheory.Beal.Jets.Cast 2.41
+'brocard_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+62 BrocardEndpoint 3.15
+63 OAI.NumberTheory.Beal.Jets.Peel 2.96
+64 OAI.NumberTheory.Beal.Cyclic.DegreeSixBound 4.96
+'OAI.NumberTheory.Beal.Cyclic.Brocard.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+65 LowJets 3.91
+'OAI.NumberTheory.Beal.Cyclic.Brocard.oriented_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.height_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+66 HeightBridge 2.38
+'OAI.NumberTheory.Beal.Cyclic.Brocard.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+67 PrimeBook 3.17
+'OAI.NumberTheory.Beal.Cyclic.Brocard.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+68 LargeReduce 2.03
+'brocard_bound_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brocard_iff_of_global_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+69 Conditional 2.71

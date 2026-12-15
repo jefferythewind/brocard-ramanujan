@@ -1,0 +1,42 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking Targets
+Checking Rates
+Checking Gap
+Checking Places
+Checking Summation
+Checking Height
+'Weighted.sharpened_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.weighted_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factorial
+'Weighted.cutoff_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classification
+'Weighted.pairs_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Final
+Checking Audit
+Audit.height : ∀ (A B C : ℕ),
+  0 < A →
+    0 < C →
+      B = A + C →
+        C ≤ A →
+          A.Coprime B →
+            A.Coprime C →
+              B.Coprime C →
+                Real.log ↑B <
+                  (((7 / 2 * ∑ p ∈ (A * B).primeFactors, Real.log ↑p +
+                          2 * ∑ p ∈ (A * B).primeFactors, if (A * B).factorization p = 1 then Real.log ↑p else 0) +
+                        5 * ∑ p ∈ C.primeFactors, if C.factorization p = 1 then Real.log ↑p else 0) +
+                      5 / 2 * ∑ p ∈ C.primeFactors, if C.factorization p = 2 then Real.log ↑p else 0) +
+                    43
+@Weighted.cutoff : ∀ {n m : ℕ}, n.factorial + 1 = m ^ 2 → n < 713000
+Weighted.indices : ∀ (n : ℕ), (∃ m, n.factorial + 1 = m ^ 2) ↔ n = 4 ∨ n = 5 ∨ n = 7
+Audit.brocard : ∀ (n m : ℕ), n.factorial + 1 = m ^ 2 ↔ n = 4 ∧ m = 5 ∨ n = 5 ∧ m = 11 ∨ n = 7 ∧ m = 71
+'Weighted.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.sharpened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weighted.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.brocard' depends on axioms: [propext, Classical.choice, Quot.sound]
+All project modules compiled.

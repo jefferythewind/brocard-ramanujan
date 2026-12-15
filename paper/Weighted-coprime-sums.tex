@@ -1,0 +1,261 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,xcolor,booktabs,fancyhdr}
+\usepackage[top=0.97in,bottom=0.92in,left=0.97in,right=0.97in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F40}
+\definecolor{teal}{HTML}{00645C}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A weighted height bound for coprime sums with an application to Brocard--Ramanujan},pdfauthor={Unsigned review draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{teal} NUMBER THEORY \quad / \quad DIOPHANTINE EQUATIONS}
+\fancyhead[R]{\sffamily\footnotesize\color{teal}15 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}COPRIME SUMS \quad / \quad REVIEW DRAFT \quad / \quad AI USE DISCLOSED ON PAGE 7}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.0pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{12pt}
+\newcommand{\topline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\lab}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Pin}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\shadebox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\repo}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676}
+\newcommand{\leanref}[2]{\href{\repo/lean/OAI/NumberTheory/Beal/#1.lean}{#2}}
+\newcommand{\spectralref}[1]{\href{\repo/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L1708-L1729}{#1}}
+\begin{document}
+\color{ink}\raggedbottom
+\topline{A weighted height bound for coprime sums}
+{\sffamily\large\color{teal}Prime multiplicities in a variable gap and a factorial application\par}
+\medskip
+\lab{Abstract.} Let $B=A+C$ with $A\ge C>0$ and $\gcd(A,C)=1$. Write $R(k)$ for the product of the distinct primes dividing $k$, and $P_j(k)$ for the product of those with exponent exactly $j$. We derive
+\[
+ \log B < \tfrac72\log R(AB)+2\log P_1(AB)+5\log P_1(C)+\tfrac52\log P_2(C)+43
+\]
+from OpenAI's cyclic height inequality. In particular, primes occurring to exponent at least three in $C$ do not appear in the gap term. We give two ways to combine the signed estimates. An application at $C=1$ gives $n<713000$ for $n!+1=m^2$. A finite certificate by Florent Tariolle then yields the three nonnegative solutions. Both derivations have been checked in Lean 4.
+
+\sub{1 \quad The estimate}
+Use natural logarithms and empty products equal to one. Set $F=AB$ and put
+\[
+ W(F,C)=\tfrac72\log R(F)+2\log P_1(F)+5\log P_1(C)+\tfrac52\log P_2(C).
+\]
+\shadebox{\lab{Theorem 1.} For the positive integers in the abstract,
+\[
+ \log B<W(F,C)+43. \tag{1}
+\]
+The simultaneous two-point comparison gives $\log B<W(F,C)+48$. Either argument proves the original estimate
+\[
+ \log B<\tfrac72\log R(F)+2\log P_1(F)+5\log R(C)+52. \tag{2}
+\]}
+The three integers are pairwise coprime. For instance, if $C=2^4 5^2 7$, its contribution to $W$ is $\frac52\log5+5\log7$. If $C$ is a cube, this contribution vanishes, even for a very large cube. The hypothesis $A\ge C$ is used to get $F\ge B^2/2$.
+
+\sub{2 \quad Why both signs matter}
+Put $x=\sqrt A$, $y=\sqrt B$ and $t=(y+x)/(y-x)$. For a prime of $F$ the denominator is a local unit. The identities
+\[
+                 t-1=\frac{2x}{y-x},\qquad t+1=\frac{2y}{y-x}
+\]
+give different targets according to which of $A,B$ the prime divides. They carry unequal rates in the height inequality. Replacing $t$ by $-t$ interchanges the rates. The total depends on the exponent in $F$ alone.
+
+\lab{Scope.} This is a research draft for review. Related signed proofs already exist. Page 7 identifies the overlaps, external contributions and verification record. No claim of priority is made.
+\newpage
+\topline{The cyclic comparison}
+\sub{3 \quad External input at parameter $q=3$}
+We specialize the \leanref{Cyclic/Global}{global comparison} and \leanref{Cyclic/Local}{local conditions} to the hexagonal case. At a prime $p$, normalize $\nu(p)=1$ and put $\nu(0)=+\infty$. A jet is a map $J:\overline{\Q}_p\to\C_p$ with
+
+\begin{align*}
+ \nu(J(v+w)-J(v)-J(w))&\ge\min(\nu(v),\nu(w)),\\
+ \nu(J(vw)-vJ(w)-wJ(v))&\ge\nu(v)+\nu(w).
+\end{align*}
+Here $\C_p$ denotes the completed algebraic closure. Write $(v;c,d)$ if $\nu(v)\ge c$ and $\nu(J(v))\ge d$ for every jet. Write $(v;c,d)_=$ if the ordinary valuation is exactly $c$ instead.
+
+Set $h=\one_{p=3}$, $\delta=h/2$, $f_+=\delta$, $f_-=0$, and
+\[
+ S_+=\tfrac14\log(4/3),\quad S_-=\tfrac14\log12,\quad
+ k_s=\sqrt3\,e^{-S_s/2}-1,\quad
+ D_s(r)=r-h+\delta-2f_s\qquad(s=\pm1).
+\]
+We use the following sufficient conditions for a local gain $d$ at $z$.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item \textbf{Inactive.} If $(z;r,r-L)_=$ with $L\ge0$, we may take
+ $d\le\min(-\delta,\delta-h-L+|r|/3)$.
+\item \textbf{Light or active.} Suppose $(z-s;r,r-1)$ and $\delta<r-h$. If $D_s(r)<1$, we may take $d\le2f_s+D_s(r)-1$. If $D_s(r)\ge1$, we may take $d\le2f_s+k_s(D_s(r)-1)$. More generally, for any $0\le a\le D_s(r)-1$, the active case with both score parameters $a$ permits $d\le 2f_s+k_s a$.
+\end{itemize}
+Take a nonempty finite family of pairs $(a_i,b_i)$ of nonzero algebraic numbers. Their ratios lie in a set $\mathcal T$ of size at most four closed under all Galois conjugations and inversion, avoiding $0,1,-1$. Suppose $\log(|a_i|^{2/3}+|b_i|^{2/3})\le H$ under all complex embeddings, with $H\ge10$. At each prime, under every $p$-adic embedding, suppose
+\[
+ \eta_i=\tfrac23\min(\nu(a_i),\nu(b_i))\le\tfrac23\one_{p=2},
+ \qquad \operatorname{mean}_i(d_i+\eta_i)\ge g_p,
+\]
+for admissible gains at $a_i/b_i$ and a finitely supported function $g$. Put $d=|\mathcal T|$. The result we need is
+\[
+ \sum_p g_p\log p\le H+\tfrac12\log3+
+ \max(0,\log(3d/2)+5\log3-2\log2-4.83). \tag{3}
+\]
+Indeed the cap has weighted sum $\tfrac23\log2<1$, so $9+\frac23\log2\le H$. Closure of $\mathcal T$ gives the required inverse stability for a primitive cube root of unity. With $H=\log2+\tfrac13\log B$ and $\log B\ge30$, the right side of (3) is bounded by
+\[
+             \tfrac13\log B+\begin{cases}
+                      1.64& d\le2,\\
+                      2.34& d\le4.
+                   \end{cases} \tag{4}
+\]
+The \leanref{Main}{Lean construction} of this comparison uses the spectral inequality and two local and global comparison results in OpenAI's Beal development. No assumption about the conclusion of Beal's conjecture is needed.
+\newpage
+\topline{The two signed rows}
+\sub{4 \quad Envelopes and the height at infinity}
+It suffices to prove (1) for $\log B\ge30$, since $W\ge0$. Use the two rows
+\[
+        (u,v)=(y+x,y-x),\qquad
+        (u',v')=(ix+iy,ix-iy),\qquad i^2=-1 .
+\]
+Each coordinate product is $C$. The ratios are $t$ and $-t$. The second pair arises from the ordered square roots $iy,ix$ of $-B,-A$ in place of $x,y$. All conjugations send each ratio to itself or its reciprocal. Neither ratio equals $0,1,-1$, since $y>x>0$. Thus we may either use the envelopes $\{t,t^{-1}\}$ and $\{-t,-t^{-1}\}$ separately or take their union.
+
+Under every complex embedding the two absolute values in each row are $y+x$ and $y-x$, in some order, with $x,y$ here denoting the positive real roots. Concavity gives
+\[
+ |u|^{2/3}+|v|^{2/3}\le 2\left(\frac{|u|+|v|}{2}\right)^{2/3}
+      =2B^{1/3}.
+\]
+The same bound applies to the second row. This gives the common $H$ in (4).
+
+\sub{5 \quad Jet estimates for the square roots}
+Write $w=\nu(2)$. The jet rules imply $J(0)=0$ and $\nu(J(1))\ge0$, hence $\nu(J(k))\ge0$ for every integer $k$. For nonzero $z$ the logarithmic jet $\ell(z)=J(z)/z$ is additive on products modulo the valuation ring. This applies to quotients too. Factoring a nonzero integer $k$ as $p^a$ times a $p$-adic unit gives $\nu(\ell(k))\ge-1$.
+
+If $z^2$ is a nonzero signed integer of valuation $j$, then $2\ell(z)\equiv\ell(z^2)$ modulo the valuation ring. In particular
+\[
+ \nu(z)=j/2,\qquad
+ \nu(J(z))\ge\begin{cases}-w&j=0,\\ j/2-1-w&j>0.\end{cases} \tag{5}
+\]
+These statements hold for every jet. The later uses of $x,y$ work equally with the two signed square roots of the second row.
+
+\sub{6 \quad The proposed gain at each place}
+Define the fixed allowance $e_p=2\one_{p=2}+\tfrac94\one_{p=3}$ and the gap charge
+\[
+ \lambda(0)=0,\qquad \lambda(m)=\max(0,1-m/3)\quad(m\ge1).
+\]
+Let $r_+=2/3$, $r_-=4/15$ and set $E_s(0)=0$, $E_s(1)=-1/2$ and $E_s(j)=r_s(j/2-1)$ for $j\ge2$. In the first orientation we claim the following lower bound for the permitted gain including the coordinate term $\eta$,
+\[
+ E_+(\nu(A))+E_-(\nu(B))-\lambda(\nu(C))-e_p. \tag{6}
+\]
+The second orientation interchanges $A$ and $B$. These functions vanish away from the primes of $6ABC$, so each has finite support.
+\newpage
+\topline{Local verification of the gain}
+\sub{7 \quad Primes of $F$}
+Suppose $j=\nu(F)>0$. Both $u,v$ are units because $uv=C$ and both are integral. One of the two square roots, say $z$, has valuation $j/2$ and the other is a unit. The difference from the appropriate sign $s$ is $2z/v$. By (5), $\nu(J(v))\ge-1-w$ and $\nu(\ell(z))\ge-1-w$. The product rule for $\ell$ now gives
+\[
+                (u/v-s\,;\,j/2,j/2-1).
+\]
+The active rates satisfy $k_+>2/3$ and $k_->4/15$. This follows from $(1+k_+)^8=243/4$ and $(1+k_-)^8=27/4$. For $p\ne3$ the light case gives $-1/2$ at $j=1$. For $j\ge2$ the active case with both score parameters $j/2-1$ gives at least $E_s(j)$.
+
+At $p=3$, if $j\ge5$, both depths are at least $j/2-3/2$. Use both parameters $j/2-5/2$, which are admissible, to get at least $r_s(j/2-5/2)\ge E_s(j)-9/4$. If $1\le j\le4$, both jets of $u,v$ have valuation at least $-1$. The inactive case with $r=0$ and $L=1$ gives $-3/2$, sufficient since $E_s(j)\le2/3$. These estimates prove (6) for $p\mid F$.
+
+\sub{8 \quad Primes of the gap}
+Let $m=\nu(C)>0$ and write $\alpha=\nu(u)$, $\beta=\nu(v)$. Both are nonnegative and $\alpha+\beta=m$. Since $u+v=2y$ with $y$ a unit, $\min(\alpha,\beta)\le w$. This proves the cap, and also
+\[
+                 |\alpha-\beta|\ge m-2w .
+\]
+For odd $p$, or for $p=2$ with $m\ge2$, we have $m>w$ and $m-w\ge w$. Apply the upstream \leanref{Jets/Peel}{square-root lemma \texttt{JExact.peel\_sq}} to $y^2-x^2=C$. Its hypotheses follow from (5), the bound for $J(C)$ from $\ell(C)$, and $\nu(2)=w$. The two factors have valuations $w,m-w$ in some order, with jet valuations at least their respective valuations minus one. Thus $u/v$ qualifies for the inactive case at $r=\alpha-\beta$, $L=1$. Its gain is at least
+\[
+       -\delta-\max(0,1-|r|/3)\ \ge\ -e_p-\lambda(m).
+\]
+The coordinate term $\eta$ is nonnegative. If $p=2,m=1$, both $\alpha,\beta\le1$ and (5) gives both coordinate jets valuation at least $-1$. Thus $L=2$ works and gives at least $-2$.
+
+\sub{9 \quad Other primes}
+Away from $ABC$, both coordinates are units and (5) gives integral jets at odd primes. With $L=w$ and $r=0$ the inactive estimate gives at least $-\delta-w\ge-e_p$. This completes (6), including the exceptional primes and both orientations.
+\newpage
+\topline{From local gains to the global bound}
+\sub{10 \quad A prime sum with exact multiplicities}
+At any prime $p$, write $j=\nu(F)$. Coprimality makes one of $\nu(A),\nu(B)$ zero. The sum of the two orientation-dependent terms in (6) is
+\[
+ E_+(j)+E_-(j)=\tfrac7{15}j-\tfrac{14}{15}\one_{j>0}
+                                  -\tfrac8{15}\one_{j=1}.
+\]
+This is $-1$ at $j=1$ and zero at $j=2$. Let $G$ be the sum over primes of the mean of the two expressions (6), each weighted by $\log p$. Since $\sum_p\nu_p(F)\log p=\log F$, we have
+\begin{align*}
+ G={}&\tfrac7{30}\log F-\tfrac7{15}\log R(F)-\tfrac4{15}\log P_1(F)\\
+      &-\tfrac23\log P_1(C)-\tfrac13\log P_2(C)
+      -2\log2-\tfrac94\log3. \tag{7}
+\end{align*}
+Only finite sums are involved. The identity includes the exceptional primes with the same allowances used in (6).
+
+\sub{11 \quad Two ways of applying the comparison}
+\lab{Separate comparisons.} Apply (3) to each of the two rows in turn. Each application has a one-element index set and a two-element envelope. Take the arithmetic mean of the two resulting inequalities. Equation (4) gives $G\le\tfrac13\log B+1.64$.
+
+\lab{One simultaneous comparison.} Use the two rows together, indexed by the two Boolean values. Their union of envelopes is inverse-stable and has at most four elements. For each prime and embedding take the gain (6) for each row minus its own $\eta$. Both caps hold by Sections 7--9. The mean of the two corrected gains after adding $\eta$ back is exactly the mean defining $G$. Thus (3) gives $G\le\tfrac13\log B+2.34$.
+
+\sub{12 \quad The constants}
+In either case write $G\le\tfrac13\log B+b$. Since $B=A+C\le2A$, we have $\log F\ge 2\log B-\log2$. Substituting into (7) gives
+\[
+ \tfrac2{15}\log B\le \tfrac2{15}W(F,C)+
+ b+2\log2+\tfrac94\log3+\tfrac7{30}\log2 .
+\]
+The multiplier $15/2$ turns the last four terms into a number strictly less than 43 when $b=1.64$, and strictly less than 48 when $b=2.34$. The numerical comparisons are checked by rational interval arithmetic in Lean. Finally,
+$\log P_1(C)+\frac12\log P_2(C)\le\log R(C)$, proving (2). \hfill$\square$
+
+\shadebox{\lab{Role of the two-point version.} The additional cost comes from the size of the union of the envelopes in (3). The local estimates and the arithmetic identity (7) are identical in both proofs.}
+\newpage
+\topline{The Brocard--Ramanujan application}
+\sub{13 \quad From an equation to consecutive factors}
+\lab{Corollary.} The solutions of $n!+1=m^2$ in nonnegative integers are precisely $(4,5),(5,11),(7,71)$.
+
+Suppose first that $n\ge713000$. Then $m$ is odd. Set $A=(m-1)/2$ and $B=A+1$. We have $A>0$, $\gcd(A,B)=1$, and $F=AB=n!/4$. The gap $C=1$ contributes nothing. Since $F<B^2$, even the weaker estimate (2) implies
+\[
+              \log F < 7\log R(F)+4\log P_1(F)+104. \tag{8}
+\]
+Every prime of $F$ is at most $n$, so the primorial bound gives $R(F)\le4^n$. For $n\ge8$ the exponent of $2$ in $F$ is at least two. Every odd prime $p\le n/2$ divides $n!$ at least twice. Thus all simple prime factors lie in $(n/2,n]$.
+
+Every prime in this interval divides $\binom n{\lfloor n/2\rfloor}$ except possibly $\lceil n/2\rceil$ when $n$ is odd. In the latter case $2p=n+1$. Hence
+\[
+         P_1(F)\le(n+1)\binom n{\lfloor n/2\rfloor}\le(n+1)2^n.
+\]
+The $n$th term of the exponential series gives $n^n/n!\le e^n$. Combining this with (8) gives the necessary inequality
+\[
+       n(\log n-1-18\log2)<4\log(n+1)+104+\log4 . \tag{9}
+\]
+\sub{14 \quad An explicit cutoff}
+For $n\ge713000$, $\log n-1-18\log2\ge0.00058$. The tangent bound for the concave logarithm gives
+\[
+ \log(n+1)\le\log713001+\frac{n-713000}{713001}
+             \le14+\frac{n-713000}{713001}.
+\]
+Thus the left side of (9) is at least $0.00058n$. At $713000$ this lower bound already exceeds $413$, while the right side is less than $162$ there. The lower bound grows faster than the displayed affine upper bound for the right side. This proves $n<713000$.
+
+\sub{15 \quad Finite certificate}
+We use \href{https://github.com/Tariolle/brocard-ramanujan/blob/72a35d0473368e01b87cd0dd2b2bf1409cc1ddaf/lean/KernelSmall.lean}{Tariolle's finite theorem} covering $0\le n<10^6$. For $8\le n<10^6$ each certificate step gives a prime $p\equiv3\bmod4$ and $a\not\equiv0\bmod p$ with $n!+1+a^2\equiv0\bmod p$. A square would make $-1$ a square modulo $p$. The kernel checks the residues and the coverage of the interval. The small cases give $4!+1=25$, $5!+1=121$ and $7!+1=5041$. \hfill$\square$
+\newpage
+\topline{Sources, comparison and verification}
+\sub{16 \quad Related arguments}
+\lab{OpenAI.} The \leanref{Cyclic/DegreeSixBound}{degree-six development} supplies the signed roots, envelopes and concavity estimate used here. The \href{\repo/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L2871-L2903}{Beal manuscript} already uses both orderings. The key input here is the proof of \texttt{Global Shape.Local} assembled in \leanref{Main}{\texttt{Beal/Main.lean}}. The \href{\repo/lean/docs/385.md}{scope note} explains the distinction between that Lean development and the companion manuscripts.
+
+\lab{Florent Tariolle.} \href{https://github.com/Tariolle/brocard-ramanujan/blob/491225cf9fd8034e25cce18759c22d0337097cbb/notes/erdos-398.tex}{\emph{A Lean Proof of the Brocard--Ramanujan Conjecture}} uses two orientations at $q=4$ for consecutive factors, a central binomial coefficient and a cutoff of $10^6$. His work informed the formalization. We use his finite certificate and soundness proof, with the general weighted bound supplying our large case.
+
+\lab{Alex Berish.} \href{https://github.com/alex-berish/maths/blob/0e0f23c6a772f68363a1fffc1942779c53d31ef4/brocard-ramanujan/Derivation.md}{\emph{Three factorial squares}} uses a signed cyclic argument with a periodic weight of period twelve. Its reported cutoff of 49152 is smaller than ours. Its verification procedure also uses a fresh kernel replay.
+
+\lab{Linchen Li.} \href{https://github.com/Calibernus/Brocard-Ramanujan/blob/46914a909a5135c30c7564c7c4f38143a01b6fb9/paper/coprime.tex}{The coprime-shift estimate} charges $m>0$ by $\max(0,2-m/3)$ in its own normalization. Here the charge before rescaling is $\max(0,1-m/3)$. The other terms differ. Comparing the thresholds alone does not order the two inequalities.
+
+\lab{Dave Goel.} \href{https://github.com/david44hello/paper_brocard-factorial-powers/tree/646778369c2e33caba3d2d46bd16cac010273f0d}{The factorial-powers preprint} reports a twelfth-root construction for powerful values near factorials. Our result concerns the symmetric prime weights of a coprime sum. The novelty of its exact coefficients and range remains a question for review.
+
+\sub{17 \quad What was checked}
+We used Lean 4.34.1 with the following OpenAI Math revision.\par
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676}{\texttt{d8a83e95f2784780115951f4e26343f0de305676}}.\par
+The statements \texttt{Audit.height} and \texttt{JointAudit.paired} check the bounds with constants 43 and 48. The corresponding classifications are \texttt{Audit.brocard} and \texttt{JointAudit.pairs}. All four report only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The accompanying repository records the dependency pins, source checks and replay scope.
+
+The earlier draft also explored a route via \spectralref{Corollary 3.5} of the companion spectral manuscript. It is outside this formalization. The two proofs here share the same Lean input.
+
+\shadebox{\lab{AI disclosure.} The human contributor chose the problem, directed the strategy and proposed matching a height bound to finite computation. ChatGPT developed the estimates, wrote the new Lean code and text, and ran the checks. The draft is unsigned and has not been peer reviewed.}
+\end{document}

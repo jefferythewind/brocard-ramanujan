@@ -1,0 +1,8 @@
+'Weighted.paired_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+paired : ∀ (A B C : ℕ),
+  Inputs A B C → log ↑B < 7 / 2 * logRad (A * B) + 2 * logExact (A * B) 1 + 5 * logExact C 1 + 5 / 2 * logExact C 2 + 48
+pairs : ∀ (n m : ℕ), n.factorial + 1 = m ^ 2 ↔ n = 4 ∧ m = 5 ∨ n = 5 ∧ m = 11 ∨ n = 7 ∧ m = 71
+'JointAudit.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAudit.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAudit.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAudit.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
